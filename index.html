@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern UI with responsive design and accessibility features">
+    <title>Modern UI Application</title>
+    <link rel="stylesheet" href="styles/design-system.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/utilities.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav-container" role="navigation" aria-label="Main navigation">
+            <div class="nav-brand">
+                <h1 class="logo">UI App</h1>
+            </div>
+            
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            
+            <ul class="nav-menu" role="list">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <button class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <h2 class="hero-title">Welcome to Modern UI</h2>
+                <p class="hero-description">A responsive, accessible, and beautiful user interface</p>
+                <div class="button-group">
+                    <button class="btn btn-primary">Get Started</button>
+                    <button class="btn btn-secondary">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <h2 class="section-title">Features</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="card-icon">📱</div>
+                        <h3 class="card-title">Responsive Design</h3>
+                        <p class="card-text">Seamlessly adapts to all screen sizes from mobile to desktop</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">♿</div>
+                        <h3 class="card-title">Accessible</h3>
+                        <p class="card-text">WCAG 2.1 AA compliant with full keyboard navigation</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">High Performance</h3>
+                        <p class="card-text">Optimized for fast loading and smooth interactions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="form-section" id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <form class="form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="Enter your name"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="Enter your email"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            class="form-textarea" 
+                            placeholder="Enter your message"
+                            rows="5"
+                            required
+                            aria-required="true"
+                        ></textarea>
+                        <span class="form-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Submit</span>
+                            <span class="btn-loader" aria-hidden="true"></span>
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+
+                    <div class="form-message" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2025 Modern UI. All rights reserved.</p>
+                <ul class="footer-links" role="list">
+                    <li><a href="#privacy" class="footer-link">Privacy</a></li>
+                    <li><a href="#terms" class="footer-link">Terms</a></li>
+                    <li><a href="#accessibility" class="footer-link">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" aria-hidden="true">
+        <div class="spinner" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/form-validation.js"></script>
+    <script src="scripts/animations.js"></script>
+</body>
+</html>
