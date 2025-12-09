@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer - Tomato Clock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍅 Pomodoro Timer</h1>
+        </header>
+
+        <main>
+            <!-- Session Type Indicator -->
+            <div class="session-indicator">
+                <span id="session-type" class="session-type work">Work Session</span>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="timer-display">
+                <span id="timer" class="timer">25:00</span>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button id="start-btn" class="btn btn-primary">Start</button>
+                <button id="pause-btn" class="btn btn-secondary" disabled>Pause</button>
+                <button id="reset-btn" class="btn btn-secondary" disabled>Reset</button>
+            </div>
+
+            <!-- Session Counter -->
+            <div class="session-counter">
+                <p>Today's Completed Pomodoros: <span id="pomodoro-count" class="count">0</span></p>
+            </div>
+        </main>
+
+        <footer>
+            <p class="info">Work: 25 min | Break: 5 min</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/storage-manager.js"></script>
+    <script type="module" src="js/notification-manager.js"></script>
+    <script type="module" src="js/session-tracker.js"></script>
+    <script type="module" src="js/timer-controller.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
