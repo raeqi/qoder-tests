@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience a beautifully crafted, lightning-fast web interface built for everyone">
+    <title>Modern Web Experience - Responsive & Accessible</title>
+    <link rel="stylesheet" href="styles/design-system.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/utilities.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav-container" role="navigation" aria-label="Main navigation">
+            <div class="nav-brand">
+                <h1 class="logo">ModernUI</h1>
+            </div>
+            
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            
+            <ul class="nav-menu" role="list">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <button class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <h2 class="hero-title">Design That Adapts to You</h2>
+                <p class="hero-description">Experience seamless interaction on any device with our thoughtfully crafted interface</p>
+                <div class="button-group">
+                    <button class="btn btn-primary">Start Exploring</button>
+                    <button class="btn btn-secondary">Discover More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <h2 class="section-title">Built for Everyone, Optimized for Everything</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="card-icon">📱</div>
+                        <h3 class="card-title">Perfectly Responsive</h3>
+                        <p class="card-text">Looks stunning on every device - from your phone to your 4K display</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">♿</div>
+                        <h3 class="card-title">Accessible to All</h3>
+                        <p class="card-text">Designed inclusively so everyone can navigate with ease, regardless of ability</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">Lightning Fast</h3>
+                        <p class="card-text">Blazing load times and buttery-smooth animations that feel instant</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="form-section" id="contact">
+            <div class="container">
+                <h2 class="section-title">Let's Connect</h2>
+                <form class="form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="What should we call you?"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="you@example.com"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Your Message</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            class="form-textarea" 
+                            placeholder="Tell us what's on your mind..."
+                            rows="5"
+                            required
+                            aria-required="true"
+                        ></textarea>
+                        <span class="form-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-loader" aria-hidden="true"></span>
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+
+                    <div class="form-message" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2025 ModernUI. Crafted with care for the web.</p>
+                <ul class="footer-links" role="list">
+                    <li><a href="#privacy" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#terms" class="footer-link">Terms of Use</a></li>
+                    <li><a href="#accessibility" class="footer-link">Accessibility Statement</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" aria-hidden="true">
+        <div class="spinner" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/form-validation.js"></script>
+    <script src="scripts/animations.js"></script>
+</body>
+</html>
