@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato Timer - Pomodoro App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container" id="app">
+        <header>
+            <h1>🍅 Tomato Timer</h1>
+        </header>
+
+        <main>
+            <div class="mode-indicator" id="modeIndicator">
+                <span id="modeText">WORK</span>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">
+                25:00
+            </div>
+
+            <div class="controls">
+                <button id="startPauseBtn" class="btn btn-primary">Start</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span id="completedCount">0</span> Pomodoros completed today
+                </div>
+            </div>
+
+            <div class="notification-warning" id="notificationWarning" style="display: none;">
+                ⚠️ Notifications are disabled. Enable them for session alerts.
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
