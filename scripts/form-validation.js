@@ -101,7 +101,7 @@
 
       // Required validation
       if (rules.required && !value) {
-        this.setFieldError(field, 'This field is required');
+        this.setFieldError(field, 'We\'d love to hear from you - please fill this in');
         return false;
       }
 
@@ -109,20 +109,20 @@
       if (rules.email && value) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(value)) {
-          this.setFieldError(field, 'Please enter a valid email address');
+          this.setFieldError(field, 'Oops! That doesn\'t look like a valid email');
           return false;
         }
       }
 
       // Min length validation
       if (rules.minLength && value.length < rules.minLength) {
-        this.setFieldError(field, `Minimum ${rules.minLength} characters required`);
+        this.setFieldError(field, `Just a bit more - we need at least ${rules.minLength} characters`);
         return false;
       }
 
       // Max length validation
       if (rules.maxLength && value.length > rules.maxLength) {
-        this.setFieldError(field, `Maximum ${rules.maxLength} characters allowed`);
+        this.setFieldError(field, `That\'s a bit too long - please keep it under ${rules.maxLength} characters`);
         return false;
       }
 
@@ -130,7 +130,7 @@
       if (rules.pattern && value) {
         const regex = new RegExp(rules.pattern);
         if (!regex.test(value)) {
-          this.setFieldError(field, 'Please match the required format');
+          this.setFieldError(field, 'Please check the format - something\'s not quite right');
           return false;
         }
       }
@@ -192,7 +192,7 @@
     async handleSubmit() {
       // Validate all fields
       if (!this.validateAll()) {
-        this.showFormMessage('Please fix the errors above', 'error');
+        this.showFormMessage('Please take a moment to fix the highlighted issues', 'error');
         
         // Focus first error field
         const firstError = this.form.querySelector('.form-group.error input, .form-group.error textarea');
@@ -212,7 +212,7 @@
         // Simulate API call
         await this.simulateApiCall(data);
         
-        this.showFormMessage('Form submitted successfully!', 'success');
+        this.showFormMessage('Thanks! Your message is on its way to us 🎉', 'success');
         
         // Reset form after success
         setTimeout(() => {
@@ -221,7 +221,7 @@
         }, 1500);
         
       } catch (error) {
-        this.showFormMessage('An error occurred. Please try again.', 'error');
+        this.showFormMessage('Hmm, something went wrong. Mind trying again?', 'error');
       } finally {
         this.setButtonLoading(submitBtn, false);
       }
