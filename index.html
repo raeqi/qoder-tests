@@ -35,6 +35,25 @@
             <div class="notification-warning" id="notificationWarning" style="display: none;">
                 ⚠️ Notifications are disabled. Enable them for session alerts.
             </div>
+
+            <div class="todo-section">
+                <h2>📝 Todo List</h2>
+                <div class="todo-input-container">
+                    <input
+                        type="text"
+                        id="todoInput"
+                        placeholder="Add a new task..."
+                        maxlength="100"
+                    >
+                    <button id="addTodoBtn" class="btn btn-add">Add</button>
+                </div>
+                <ul id="todoList" class="todo-list">
+                    <!-- Todos will be dynamically added here -->
+                </ul>
+                <div class="todo-stats">
+                    <span id="todoStats">0 tasks remaining</span>
+                </div>
+            </div>
         </main>
     </div>
 

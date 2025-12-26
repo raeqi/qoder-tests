@@ -9,6 +9,9 @@ A simple and elegant Pomodoro timer web application to help you manage your work
 - 🔄 Reset timer at any time
 - 🔔 Desktop notifications when sessions complete
 - 📊 Track daily completed Pomodoros
+- 📝 Integrated todo list to manage your tasks
+- ✓ Check off completed tasks
+- 🗑️ Delete tasks you no longer need
 - 💾 Persistent storage using localStorage
 - 🎨 Beautiful gradient UI with mode-based theming
 
@@ -44,6 +47,13 @@ php -S localhost:8080
 4. **Reset**: Click "Reset" to return the timer to its initial state
 5. **Notifications**: Allow browser notifications when prompted to receive alerts when sessions complete
 
+### Using the Todo List
+
+1. **Add a Task**: Type your task in the input field and click "Add" or press Enter
+2. **Complete a Task**: Click the checkbox next to a task to mark it as complete
+3. **Delete a Task**: Click the × button to remove a task from the list
+4. **Track Progress**: The stats at the bottom show how many tasks remain
+
 ### Understanding the Interface
 
 - **Mode Indicator**: Shows whether you're in WORK or BREAK mode
@@ -67,8 +77,9 @@ tomato-timer/
 
 The application is built with vanilla JavaScript using a modular class-based architecture:
 
-- **StorageManager**: Handles localStorage operations for session persistence
+- **StorageManager**: Handles localStorage operations for session persistence and todo data
 - **NotificationManager**: Manages desktop notification permissions and delivery
+- **TodoManager**: Manages todo list operations (add, toggle, delete)
 - **TimerEngine**: Core timer logic with timestamp-based accuracy
 - **PomodoroApp**: Main application controller coordinating all components
 

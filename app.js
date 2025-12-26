@@ -3,7 +3,8 @@ class StorageManager {
     constructor() {
         this.STORAGE_KEYS = {
             COUNT: 'pomodoro_count',
-            DATE: 'pomodoro_date'
+            DATE: 'pomodoro_date',
+            TODOS: 'pomodoro_todos'
         };
     }
 
@@ -56,6 +57,24 @@ class StorageManager {
         this.saveSessionData(newCount);
         return newCount;
     }
+
+    loadTodos() {
+        try {
+            const todosJson = localStorage.getItem(this.STORAGE_KEYS.TODOS);
+            return todosJson ? JSON.parse(todosJson) : [];
+        } catch (error) {
+            console.error('Error loading todos:', error);
+            return [];
+        }
+    }
+
+    saveTodos(todos) {
+        try {
+            localStorage.setItem(this.STORAGE_KEYS.TODOS, JSON.stringify(todos));
+        } catch (error) {
+            console.error('Error saving todos:', error);
+        }
+    }
 }
 
 // Notification Manager - Handles desktop notifications
@@ -103,6 +122,64 @@ class NotificationManager {
 
     isPermissionDenied() {
         return !this.notificationSupported || this.permission === 'denied';
+    }
+}
+
+// Todo Manager - Handles todo list operations
+class TodoManager {
+    constructor(storage) {
+        this.storage = storage;
+        this.todos = [];
+        this.onUpdate = null; // Callback for UI updates
+    }
+
+    loadTodos() {
+        this.todos = this.storage.loadTodos();
+        this.notifyUpdate();
+    }
+
+    addTodo(text) {
+        if (!text || text.trim() === '') return;
+
+        const todo = {
+            id: Date.now(),
+            text: text.trim(),
+            completed: false,
+            createdAt: new Date().toISOString()
+        };
+
+        this.todos.push(todo);
+        this.storage.saveTodos(this.todos);
+        this.notifyUpdate();
+    }
+
+    toggleTodo(id) {
+        const todo = this.todos.find(t => t.id === id);
+        if (todo) {
+            todo.completed = !todo.completed;
+            this.storage.saveTodos(this.todos);
+            this.notifyUpdate();
+        }
+    }
+
+    deleteTodo(id) {
+        this.todos = this.todos.filter(t => t.id !== id);
+        this.storage.saveTodos(this.todos);
+        this.notifyUpdate();
+    }
+
+    getTodos() {
+        return this.todos;
+    }
+
+    getRemainingCount() {
+        return this.todos.filter(t => !t.completed).length;
+    }
+
+    notifyUpdate() {
+        if (this.onUpdate) {
+            this.onUpdate(this.todos);
+        }
     }
 }
 
@@ -240,11 +317,13 @@ class PomodoroApp {
         this.timer = new TimerEngine();
         this.storage = new StorageManager();
         this.notifications = new NotificationManager();
-        
+        this.todoManager = new TodoManager(this.storage);
+
         this.completedCount = 0;
-        
+
         this.initializeUI();
         this.initializeTimer();
+        this.initializeTodoList();
         this.loadSessionData();
         this.checkNotificationPermission();
     }
@@ -257,10 +336,24 @@ class PomodoroApp {
         this.resetBtn = document.getElementById('resetBtn');
         this.completedCountDisplay = document.getElementById('completedCount');
         this.notificationWarning = document.getElementById('notificationWarning');
-        
+
+        // Todo list elements
+        this.todoInput = document.getElementById('todoInput');
+        this.addTodoBtn = document.getElementById('addTodoBtn');
+        this.todoList = document.getElementById('todoList');
+        this.todoStats = document.getElementById('todoStats');
+
         // Attach event listeners
         this.startPauseBtn.addEventListener('click', () => this.handleStartPause());
         this.resetBtn.addEventListener('click', () => this.handleReset());
+
+        // Todo list event listeners
+        this.addTodoBtn.addEventListener('click', () => this.handleAddTodo());
+        this.todoInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.handleAddTodo();
+            }
+        });
     }
 
     initializeTimer() {
@@ -355,6 +448,70 @@ class PomodoroApp {
 
     updateCompletedCountDisplay() {
         this.completedCountDisplay.textContent = this.completedCount;
+    }
+
+    initializeTodoList() {
+        // Set up todo manager callback
+        this.todoManager.onUpdate = (todos) => {
+            this.renderTodoList(todos);
+        };
+
+        // Load and display initial todos
+        this.todoManager.loadTodos();
+    }
+
+    handleAddTodo() {
+        const text = this.todoInput.value;
+        if (text.trim()) {
+            this.todoManager.addTodo(text);
+            this.todoInput.value = '';
+            this.todoInput.focus();
+        }
+    }
+
+    handleToggleTodo(id) {
+        this.todoManager.toggleTodo(id);
+    }
+
+    handleDeleteTodo(id) {
+        this.todoManager.deleteTodo(id);
+    }
+
+    renderTodoList(todos) {
+        // Clear the list
+        this.todoList.innerHTML = '';
+
+        // Render each todo
+        todos.forEach(todo => {
+            const li = document.createElement('li');
+            li.className = 'todo-item' + (todo.completed ? ' completed' : '');
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'todo-checkbox';
+            checkbox.checked = todo.completed;
+            checkbox.addEventListener('change', () => this.handleToggleTodo(todo.id));
+
+            const textSpan = document.createElement('span');
+            textSpan.className = 'todo-text';
+            textSpan.textContent = todo.text;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'todo-delete';
+            deleteBtn.textContent = '×';
+            deleteBtn.addEventListener('click', () => this.handleDeleteTodo(todo.id));
+
+            li.appendChild(checkbox);
+            li.appendChild(textSpan);
+            li.appendChild(deleteBtn);
+
+            this.todoList.appendChild(li);
+        });
+
+        // Update stats
+        const remainingCount = this.todoManager.getRemainingCount();
+        const tasksWord = remainingCount === 1 ? 'task' : 'tasks';
+        this.todoStats.textContent = `${remainingCount} ${tasksWord} remaining`;
     }
 }
 

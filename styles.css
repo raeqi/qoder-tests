@@ -166,6 +166,133 @@ body.break-mode #modeText {
     color: #667eea;
 }
 
+/* Todo List Styles */
+.todo-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #e0e0e0;
+}
+
+.todo-section h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.todo-input-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#todoInput {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+}
+
+#todoInput:focus {
+    border-color: #667eea;
+}
+
+.btn-add {
+    background: #667eea;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    min-width: 80px;
+}
+
+.btn-add:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+}
+
+.todo-list {
+    list-style: none;
+    margin: 1rem 0;
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 1rem;
+    color: #333;
+    word-wrap: break-word;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.todo-delete {
+    background: #f5576c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.todo-delete:hover {
+    background: #e04656;
+    transform: scale(1.1);
+}
+
+.todo-stats {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
 @media (max-width: 600px) {
     .container {
         min-width: auto;
@@ -184,5 +311,13 @@ body.break-mode #modeText {
     .btn {
         padding: 0.8rem 1.5rem;
         font-size: 1rem;
+    }
+
+    .todo-list {
+        max-height: 200px;
+    }
+
+    .todo-section h2 {
+        font-size: 1.3rem;
     }
 }
